@@ -22,17 +22,17 @@ from matplotlib.patches import FancyBboxPatch
 
 # category, cells (of 100), colour, is-free   (used first, top-down; buffer last)
 CATS = [
-    ("System",         12, "#2a78d6", False),   # system prompt + built-in tools
-    ("MCP tools",       2, "#1baf7a", False),
-    ("Skills",          1, "#4a3aa7", False),
-    ("Messages",       14, "#008300", False),
-    ("Free",           69, "#e6e5df", True),
-    ("Compact buffer",  2, "#7f8c9a", False),
+    ("System",         12, "#2563eb", False),   # system prompt + built-in tools
+    ("MCP tools",       2, "#0d9488", False),
+    ("Skills",          1, "#6366f1", False),
+    ("Messages",       14, "#15803d", False),
+    ("Free",           69, "#eef0f5", True),
+    ("Compact buffer",  2, "#64748b", False),
 ]
 
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-MUTED = "#898781"
+SURFACE = "#ffffff"
+INK = "#0b0f1a"
+MUTED = "#525866"
 GAP = 0.14  # surface gap between cells
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "images" / "context-breakdown.png"
@@ -99,7 +99,7 @@ def main() -> None:
 
     fig.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, dpi=150, facecolor=SURFACE, bbox_inches="tight")
+    fig.savefig(OUT, dpi=200, facecolor=SURFACE, bbox_inches="tight")
     print(f"wrote {OUT}")
 
 

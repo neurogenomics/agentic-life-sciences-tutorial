@@ -38,13 +38,13 @@ MODELS = [
 # 10 models exceeds the dataviz 8-hue CVD-validated set; hues extended with cyan +
 # brown. Adjacent / near-overlapping lines are kept on contrasting hues; identity is
 # carried by the legend and slope, and the course model is drawn bold.  (cheap -> premium)
-PALETTE = ["#eda100", "#1baf7a", "#8c564b", "#0e7c86", "#e87ba4",
-           "#008300", "#eb6834", "#2a78d6", "#4a3aa7", "#e34948"]
+PALETTE = ["#d97706", "#0d9488", "#8c564b", "#0284c7", "#db2777",
+           "#15803d", "#2563eb", "#6366f1", "#7c3aed", "#b91c1c"]
 
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-MUTED = "#898781"
-GRID = "#e1e0d9"
+SURFACE = "#ffffff"
+INK = "#0b0f1a"
+MUTED = "#525866"
+GRID = "#e2e5ec"
 
 MAX_TOKENS = 200_000
 OUT = Path(__file__).resolve().parent.parent / "assets" / "images" / "context-cost-per-message.png"
@@ -111,7 +111,7 @@ def main() -> None:
 
     fig.tight_layout()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT, dpi=150, facecolor=SURFACE, bbox_inches="tight")
+    fig.savefig(OUT, dpi=200, facecolor=SURFACE, bbox_inches="tight")
     print(f"wrote {OUT}")
 
 

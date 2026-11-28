@@ -20,15 +20,15 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Circle, FancyArrowPatch
 
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-MUTED = "#898781"
-LINE = "#d7d6cf"
-BLUE = "#2a78d6"
-GREEN = "#008300"
-NAVY = "#12395c"
-CYAN = "#1c86c9"
-RED = "#e34948"
+SURFACE = "#ffffff"
+INK = "#0b0f1a"
+MUTED = "#525866"
+LINE = "#e2e5ec"
+BLUE = "#2563eb"
+GREEN = "#15803d"
+NAVY = "#0b0f1a"
+CYAN = "#2563eb"
+RED = "#b91c1c"
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets" / "images"
 
@@ -131,9 +131,9 @@ def agent_provider_model():
     for x, d in zip(cx, descs):
         ax.text(x, 2.55, d, fontsize=11.5, color=INK, ha="center", va="top")
 
-    rows = [("Example 1", "Copilot", "GitHub Copilot", "Haiku 4.5"),
-            ("Example 2", "Claude Code", "Anthropic", "Opus 4.8"),
-            ("Example 3", "Codex", "OpenAI", "GPT-5.4"),
+    rows = [("Course default", "Claude Code", "Anthropic", "Sonnet 5.5"),
+            ("Example 2", "Copilot", "GitHub", "Haiku 5.5"),
+            ("Example 3", "Codex", "OpenAI", "GPT-6.2 Sol"),
             ("Example 4", "OpenCode", "OpenRouter", "GLM 5.2")]
     ry = 1.55
     for r in rows:
@@ -178,7 +178,7 @@ def _save(fig, name):
     fig.tight_layout()
     ASSETS.mkdir(parents=True, exist_ok=True)
     out = ASSETS / name
-    fig.savefig(out, dpi=150, facecolor=SURFACE, bbox_inches="tight")
+    fig.savefig(out, dpi=200, facecolor=SURFACE, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {out}")
 
