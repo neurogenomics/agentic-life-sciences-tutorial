@@ -13,7 +13,7 @@ sections:
         time: "10 min"
       - title: "Sandbox: Act, Fail, Check"
         url: /tutorials/12-sandbox-check
-        time: "25 min"
+        time: "20 min"
   - title: Core Tutorials
     difficulty: intermediate
     items:

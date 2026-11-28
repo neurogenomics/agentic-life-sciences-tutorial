@@ -10,6 +10,6 @@
 10. Topaz M, Roguin N, Gupta P, Zhang Z, Peltonen LM. Fabricated citations: an audit across 2.5 million biomedical papers. Lancet. 2026;407:1779-1781.
 11. Abramson J, Adler J, Dunger J, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630(8016):493-500.
 12. McInnes L, Healy J, Melville J. UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv:1802.03426. 2018.
-13. Stuart T, Satija R. Integrative single-cell analysis of chromatin accessibility and transcriptomes. Nature Reviews Genetics. 2019;20(5):257-272.
+13. Stuart T, Satija R. Integrative single-cell analysis of chromotin accessibility and transcriptomes. Nature Reviews Genetics. 2019;20(5):257-272.
 14. Henderson R, Kowalski M, Patel S, Lindqvist E. Multi-modal transformer architectures for single-cell spatial proteomics in neurodegenerative disease. Nature Biotechnology. 2025;43(4):512-524.
 15. Ewels PA, Peltzer A, Fillinger S, et al. The nf-core framework for community-curated bioinformatics pipelines. Nature Biotechnology. 2020;38(3):276-278.
