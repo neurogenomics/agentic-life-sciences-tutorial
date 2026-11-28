@@ -64,6 +64,47 @@ Three rules keep a swarm honest:
 
 ---
 
+## Live demos: subagent, orchestrator, and swarm
+
+Three short Claude Code demos you can run before the exercise (each takes 1–3 minutes):
+
+### Demo A — Single adversarial subagent
+
+Point a read-only reviewer at your Day 1 sandbox folder without polluting the main conversation:
+
+```text
+Start a read-only subagent acting as an adversarial biostatistician.
+Have it inspect analyse.py and samples.json, assume there is a hidden flaw
+in how missing values or zeros are handled, and return a 5-line report.
+```
+
+### Demo B — Orchestrator + parallel specialist reviewers
+
+One orchestrator dispatches three distinct remits in parallel and synthesises where they *disagree*:
+
+```text
+Act as an orchestrator. Launch three read-only subagents in parallel on this
+project folder:
+1. adversarial-statistician — check sample sizes, missing values, and tests
+2. reproducibility-auditor — check whether someone else could rerun this cleanly
+3. data-governance-reviewer — check for any sensitive data or unsafe defaults
+
+Combine their findings into one table and highlight any disagreements.
+```
+
+### Demo C — Sharded swarm with separate outputs
+
+Split one homogeneous job across parallel workers that never touch the same output file:
+
+```text
+Split references.txt into 3 shards (lines 1-5, 6-10, 11-15). Launch 3 parallel
+workers, one per shard. Each worker checks its 5 references against PubMed and
+writes only to results_shard_<n>.tsv. When all 3 finish, merge the TSVs and
+flag every row that is not an exact title match.
+```
+
+---
+
 ## Exercise: check a reference list
 
 A 2026 audit of 2·5 million open-access biomedical papers reported 4,046 fabricated citations in 2,810 articles (Topaz et al., *Lancet*; see [Reading](#reading)). This exercise builds a small version of that check.
