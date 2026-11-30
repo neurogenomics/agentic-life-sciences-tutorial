@@ -8,8 +8,8 @@
 Input-only cost scales linearly with context size: every message re-sends the
 whole window, so cost per message = (input price per MTok) x (context / 1e6).
 
-Prices are base input $/MTok, current as of 2026-11-28 (models.dev + vendor
-pages). GLM 5.2 is the course model and is drawn highlighted.
+Prices are base input $/MTok, checked against vendor pricing pages on
+2026-11-30. GLM 5.2 is the course model and is drawn highlighted.
 
     uv run scripts/plot_context_cost.py
 """
@@ -23,8 +23,8 @@ from matplotlib.ticker import FuncFormatter
 
 # name, input $/MTok, is-course-model  (cheap -> premium)
 MODELS = [
-    ("DeepSeek V4.1 Flash", 0.05, False),
     ("Claude Haiku 5.5", 0.10, False),
+    ("DeepSeek V4.1 Flash", 0.15, False),
     ("Gemini 3.5 Flash-Lite", 0.30, False),
     ("Gemini 3.8 Flash", 0.75, False),
     ("GPT-6.1 Terra", 1.00, False),
@@ -35,10 +35,20 @@ MODELS = [
     ("Claude Fable 5.2", 8.00, False),
 ]
 
+# Long-prompt tiers: name -> (threshold tokens, input $/MTok above it). A request
+# over the threshold pays the higher price on the whole prompt, so the line steps.
+TIERS = {"Claude Haiku 5.5": (100_000, 0.50)}
+
+# Legend suffixes for prices that need a qualifier.
+NOTES = {
+    "Claude Haiku 5.5": r", \$0.50 over 100k",
+    "DeepSeek V4.1 Flash": " off-peak",
+}
+
 # 10 models exceeds the dataviz 8-hue CVD-validated set; hues extended with cyan +
 # brown. Adjacent / near-overlapping lines are kept on contrasting hues; identity is
 # carried by the legend and slope, and the course model is drawn bold.  (cheap -> premium)
-PALETTE = ["#d97706", "#0d9488", "#8c564b", "#0284c7", "#db2777",
+PALETTE = ["#0d9488", "#d97706", "#8c564b", "#0284c7", "#db2777",
            "#15803d", "#2563eb", "#6366f1", "#7c3aed", "#b91c1c"]
 
 SURFACE = "#ffffff"
@@ -71,11 +81,19 @@ def main() -> None:
     # draw cheap->premium so premium lines sit on top; legend is reversed below
     handles = []
     for (name, price, course), colour in zip(MODELS, PALETTE):
-        y = [0, price * MAX_TOKENS / 1e6]
+        if name in TIERS:
+            cut, high = TIERS[name]
+            xs = [0, cut, cut, MAX_TOKENS]
+            y = [0, price * cut / 1e6, high * cut / 1e6, high * MAX_TOKENS / 1e6]
+        else:
+            xs = x
+            y = [0, price * MAX_TOKENS / 1e6]
         lw = 3.4 if course else 2.0
         z = 5 if course else 3
-        label = f"{name}  ${price:.2f}  (course model)" if course else f"{name}  ${price:.2f}"
-        (line,) = ax.plot(x, y, color=colour, linewidth=lw, solid_capstyle="round",
+        note = NOTES.get(name, "")
+        label = (f"{name}  \\${price:.2f}  (course model)" if course
+                 else f"{name}  \\${price:.2f}{note}")
+        (line,) = ax.plot(xs, y, color=colour, linewidth=lw, solid_capstyle="round",
                           zorder=z, label=label)
         handles.append(line)
 
