@@ -34,8 +34,8 @@ Every message re-sends the **entire conversation** to the API — your rules, al
 
 | Model | $/MTok input | Context window | @ 50k | @ 150k | @ 200k |
 |---|---|---|---|---|---|
-| DeepSeek V4.1 Flash | $0.05 | 1M | $0.00 | $0.01 | $0.01 |
-| Claude Haiku 5.5 | $0.10 | 200k | $0.01 | $0.02 | $0.02 |
+| Claude Haiku 5.5 | $0.10 to 100k, $0.50 above | 200k | $0.01 | $0.08 | $0.10 |
+| DeepSeek V4.1 Flash | $0.15 off-peak | 1M | $0.01 | $0.02 | $0.03 |
 | Gemini 3.5 Flash-Lite | $0.30 | ~1M | $0.02 | $0.05 | $0.06 |
 | Gemini 3.8 Flash | $0.75 | ~1M | $0.04 | $0.11 | $0.15 |
 | GPT-6.1 Terra | $1.00 | 400k | $0.05 | $0.15 | $0.20 |
@@ -45,7 +45,7 @@ Every message re-sends the **entire conversation** to the API — your rules, al
 | Claude Opus 5.5 | $4.00 | 1M | $0.20 | $0.60 | $0.80 |
 | Claude Fable 5.2 | $8.00 | 1M | $0.40 | $1.20 | $1.60 |
 
-★ Claude Sonnet 5.5 is the default model used in this course (via Claude Code). 50 messages × 150k tokens = **$15.00**. The same session on Fable 5.2 would be **$60**; on DeepSeek V4.1 Flash, **$0.38**. Context management is a billing issue, not just a quality issue.
+★ Claude Sonnet 5.5 is the default model used in this course (via Claude Code). 50 messages × 150k tokens = **$15.00**. The same session on Fable 5.2 would be **$60**; on DeepSeek V4.1 Flash, **$1.13**. Context management is a billing issue, not just a quality issue.
 
 Prices are input-only base rates, current as of November 2026. For up-to-date pricing and context window specs across all models, see [models.dev](https://models.dev/).
 
